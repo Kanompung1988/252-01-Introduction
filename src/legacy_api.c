@@ -7,11 +7,10 @@
 int legacy_parse_year(const char *record) {
     const char *colon;
 
-    /* TODO(student): legacy parsing style:
-       - find ':'
-       - if missing, return 0
-       - parse with atoi(colon + 1)
-    */
+    if (record == NULL) {
+        return 0;
+    }
+
     colon = strchr(record, ':');
     if (colon == NULL) {
         return 0;
@@ -23,13 +22,18 @@ int legacy_parse_year(const char *record) {
 void legacy_make_slug(const char *name, char *out) {
     size_t i;
 
-    /* TODO(student):
-       - convert letters to lowercase
-       - replace spaces with '_'
-       - copy other characters as-is
-    */
+    if (name == NULL || out == NULL) {
+        return;
+    }
+
     for (i = 0; name[i] != '\0'; i++) {
-        out[i] = name[i];
+        char c = name[i];
+        if (c == ' ') {
+            out[i] = '_';
+        } else {
+            out[i] = (char)tolower((unsigned char)c);
+        }
     }
     out[i] = '\0';
 }
+
